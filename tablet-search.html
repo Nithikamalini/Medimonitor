@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Catalog - Medimonitor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e88e5;
+            --secondary: #3949ab;
+            --accent: #00d2ff;
+            --text: #2d3436;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text);
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .catalog-header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .catalog-header h1 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .catalog-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .table thead {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .table th {
+            padding: 20px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .table td {
+            padding: 20px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.3s;
+        }
+
+        .table tbody tr:hover td {
+            background: #f8fbff;
+        }
+
+        .med-name {
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .med-usage {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .badge-info {
+            background: #e3f2fd;
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #loading-overlay {
+            padding: 40px;
+            text-align: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="home page.html">Home</a>
+        <a href="medicine search.html">Search</a>
+        <a href="pill identifier.html">Identifier</a>
+        <a href="tablet-search.html">Tablets</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <div class="container">
+        <div class="catalog-header">
+            <h1><i class="fas fa-book-medical"></i> Medicine Catalog</h1>
+            <p style="color:#666">Comprehensive directory of essential medications and their clinical uses.</p>
+        </div>
+
+        <div class="catalog-card">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th style="width: 30%">Medicine Name</th>
+                        <th style="width: 70%">Clinical Usage & Indications</th>
+                    </tr>
+                </thead>
+                <tbody id="tablet-table-body">
+                    <tr>
+                        <td colspan="2" id="loading-overlay">
+                            <i class="fas fa-spinner fa-spin"></i> Fetching medical data...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        async function loadTablets() {
+            const tableBody = document.getElementById('tablet-table-body');
+            try {
+                const response = await fetch('/api/medicines');
+                const medicines = await response.json();
+
+                tableBody.innerHTML = '';
+                if (medicines.length > 0) {
+                    medicines.forEach((med, index) => {
+                        const row = document.createElement('tr');
+                        row.style.animation = `fadeInUp 0.5s ease forwards ${index * 0.05}s`;
+                        row.style.opacity = '0';
+                        row.innerHTML = `
+                            <td>
+                                <div class="med-name">
+                                    <i class="fas fa-capsules" style="font-size: 0.8rem"></i>
+                                    ${med.name}
+                                    <span class="badge-info">${med.dosage || 'N/A'}</span>
+                                </div>
+                            </td>
+                            <td class="med-usage">
+                                ${med.usage || 'Clinical information pending review.'}
+                            </td>
+                        `;
+                        tableBody.appendChild(row);
+                    });
+                } else {
+                    tableBody.innerHTML = '<tr><td colspan="2" style="text-align:center; padding:40px; color:#ff7675;">No medications found in catalog.</td></tr>';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                tableBody.innerHTML = '<tr><td colspan="2" style="text-align:center; padding:40px; color:#ff7675;">Database connection error. Please try again later.</td></tr>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadTablets);
+    </script>
+</body>
+
+</html>

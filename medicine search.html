@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Search - Medimonitor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e88e5;
+            --secondary: #3949ab;
+            --accent: #00d2ff;
+            --bg: #f0f2f5;
+            --text: #2d3436;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #eef2f3 0%, #8e9eab 100%);
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text);
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 40px;
+            background: var(--glass);
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .search-area {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        #search-box {
+            width: 100%;
+            padding: 20px 30px;
+            padding-right: 120px;
+            border-radius: 50px;
+            border: 2px solid #e0e0e0;
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        #search-box:focus {
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(30, 136, 229, 0.2);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            padding: 12px 30px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.05);
+        }
+
+        #results {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .result-item {
+            padding: 15px;
+            background: white;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .result-item:hover {
+            transform: translateY(-5px);
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 10px 20px rgba(30, 136, 229, 0.3);
+        }
+
+        #medicine-info {
+            display: none;
+            text-align: left;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .info-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+
+        .info-header h3 {
+            margin: 0;
+            font-size: 1.8rem;
+            color: var(--secondary);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .info-card {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .info-card strong {
+            display: block;
+            font-size: 0.9rem;
+            color: #777;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .side-effects-list {
+            grid-column: span 2;
+            background: #fff5f5;
+            border-left-color: #ff7675;
+        }
+
+        .loading-spinner {
+            display: none;
+            font-size: 2rem;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="home page.html">Home</a>
+        <a href="medicine search.html">Search</a>
+        <a href="pill identifier.html">Identifier</a>
+        <a href="tablet-search.html">Tablets</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <div class="container">
+        <h1><i class="fas fa-search-plus"></i> Medicine Search</h1>
+        <p style="color: #666; margin-bottom: 30px;">Find detailed information about any medication instantly.</p>
+
+        <div class="search-area">
+            <input type="text" id="search-box" placeholder="Type medicine name (e.g. Paracetamol, Dolo)..." />
+            <button class="search-btn" onclick="searchMedicine()">Search</button>
+        </div>
+
+        <div id="loading-spinner" class="loading-spinner">
+            <i class="fas fa-circle-notch fa-spin"></i>
+        </div>
+
+        <div id="results"></div>
+
+        <div id="medicine-info"></div>
+    </div>
+
+    <script>
+        async function searchMedicine() {
+            const searchQuery = document.getElementById("search-box").value.trim();
+            if (!searchQuery) return;
+
+            const resultsDiv = document.getElementById("results");
+            const medicineInfoDiv = document.getElementById("medicine-info");
+            const spinner = document.getElementById("loading-spinner");
+
+            resultsDiv.innerHTML = "";
+            medicineInfoDiv.style.display = "none";
+            spinner.style.display = "block";
+
+            try {
+                const response = await fetch(`/api/medicines?search=${searchQuery}`);
+                const filteredMedicines = await response.json();
+
+                spinner.style.display = "none";
+
+                if (filteredMedicines.length > 0) {
+                    filteredMedicines.forEach(medicine => {
+                        const resultDiv = document.createElement("div");
+                        resultDiv.className = "result-item";
+                        resultDiv.innerHTML = `<i class="fas fa-capsules"></i> ${medicine.name}`;
+                        resultDiv.onclick = () => displayMedicineInfo(medicine);
+                        resultsDiv.appendChild(resultDiv);
+                    });
+                } else {
+                    resultsDiv.innerHTML = "<p style='grid-column: 1/-1; color: #ff7675;'>No medicines found in our database.</p>";
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                spinner.style.display = "none";
+                resultsDiv.innerHTML = "Error connecting to server.";
+            }
+        }
+
+        function displayMedicineInfo(medicine) {
+            const medicineInfoDiv = document.getElementById("medicine-info");
+            medicineInfoDiv.style.display = "block";
+            medicineInfoDiv.innerHTML = `
+                <div class="info-header">
+                    <i class="fas fa-file-medical-alt fa-2x" style="color: #1e88e5;"></i>
+                    <h3>${medicine.name}</h3>
+                </div>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <strong>Dosage</strong>
+                        ${medicine.dosage || 'N/A'}
+                    </div>
+                    <div class="info-card">
+                        <strong>Age Limit</strong>
+                        ${medicine.ageLimit || 'N/A'}
+                    </div>
+                    <div class="info-card">
+                        <strong>Quantity</strong>
+                        ${medicine.quantity || 'N/A'}
+                    </div>
+                    <div class="info-card">
+                        <strong>Usage</strong>
+                        ${medicine.usage || 'N/A'}
+                    </div>
+                    <div class="info-card side-effects-list">
+                        <strong>Potential Side Effects</strong>
+                        <ul style="margin: 10px 0 0 0; padding-left: 20px;">
+                            ${medicine.sideEffects && medicine.sideEffects.length > 0
+                    ? medicine.sideEffects.map(effect => `<li>${effect}</li>`).join('')
+                    : '<li>No common side effects listed</li>'}
+                        </ul>
+                    </div>
+                </div>
+            `;
+            // Scroll to info
+            medicineInfoDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Add Enter key support
+        document.getElementById("search-box").addEventListener("keypress", (e) => {
+            if (e.key === "Enter") searchMedicine();
+        });
+    </script>
+</body>
+
+</html>

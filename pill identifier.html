@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pill Identifier - Medimonitor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e88e5;
+            --secondary: #3949ab;
+            --bg: #f8f9fa;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #74ebd5 0%, #acb6e5 100%);
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .identifier-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid #eef0f2;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 5px 15px rgba(30, 136, 229, 0.1);
+        }
+
+        .btn-identify {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(57, 73, 171, 0.2);
+            margin-top: 10px;
+        }
+
+        .btn-identify:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(57, 73, 171, 0.3);
+        }
+
+        #result {
+            margin-top: 40px;
+        }
+
+        .pill-card {
+            background: white;
+            padding: 20px;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+        }
+
+        .pill-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transform: translateX(10px);
+            border-color: var(--primary);
+        }
+
+        .pill-icon {
+            width: 60px;
+            height: 60px;
+            background: #e3f2fd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .pill-info h4 {
+            margin: 0;
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        .pill-info p {
+            margin: 5px 0 0 0;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        .details-pane {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="home page.html">Home</a>
+        <a href="medicine search.html">Search</a>
+        <a href="pill identifier.html">Identifier</a>
+        <a href="tablet-search.html">Tablets</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <div class="container">
+        <div class="identifier-card">
+            <h1><i class="fas fa-capsules"></i> Pill Identifier</h1>
+            <p style="text-align: center; color: #666; margin-bottom: 30px;">Match your pill based on imprint, color, or
+                shape.</p>
+
+            <form id="pillForm">
+                <div class="form-group">
+                    <label><i class="fas fa-font"></i> Pill Imprint (If any)</label>
+                    <input type="text" id="imprint" class="form-control" placeholder="e.g. L372, D650...">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label><i class="fas fa-palette"></i> Color</label>
+                        <select id="color" class="form-control">
+                            <option value="">Any color</option>
+                            <option value="white">White</option>
+                            <option value="blue">Blue</option>
+                            <option value="yellow">Yellow</option>
+                            <option value="pink">Pink</option>
+                            <option value="purple">Purple</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-shapes"></i> Shape</label>
+                        <select id="shape" class="form-control">
+                            <option value="">Any shape</option>
+                            <option value="round">Round</option>
+                            <option value="oval">Oval</option>
+                            <option value="capsule">Capsule</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn-identify" type="button" onclick="identifyPill()">
+                    Search for Matches
+                </button>
+            </form>
+
+            <div id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        async function identifyPill() {
+            const imprint = document.getElementById("imprint").value.toLowerCase();
+            const color = document.getElementById("color").value.toLowerCase();
+            const shape = document.getElementById("shape").value.toLowerCase();
+            const resultDiv = document.getElementById("result");
+
+            resultDiv.innerHTML = "<div style='text-align:center'><i class='fas fa-circle-notch fa-spin fa-2x' style='color:var(--primary)'></i></div>";
+
+            try {
+                let url = `/api/medicines?imprint=${imprint}&color=${color}&shape=${shape}`;
+                const response = await fetch(url);
+                const filteredTablets = await response.json();
+
+                resultDiv.innerHTML = "";
+
+                if (filteredTablets.length > 0) {
+                    filteredTablets.forEach(tablet => {
+                        const card = document.createElement("div");
+                        card.className = "pill-card";
+                        card.onclick = () => showDetails(tablet.id || tablet._id);
+                        card.innerHTML = `
+                            <div class="pill-icon"><i class="fas fa-pills"></i></div>
+                            <div class="pill-info">
+                                <h4>${tablet.name}</h4>
+                                <p>${tablet.imprint || 'No Imprint'} • ${tablet.color} • ${tablet.shape}</p>
+                            </div>
+                            <i class="fas fa-chevron-right" style="margin-left:auto; color:#ccc"></i>
+                        `;
+                        resultDiv.appendChild(card);
+                    });
+                } else {
+                    resultDiv.innerHTML = "<div style='text-align:center; color:#ff7675; padding:20px;'><i class='fas fa-exclamation-circle'></i> No matching pills found. Try broader criteria.</div>";
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                resultDiv.innerHTML = "Error connecting to server.";
+            }
+        }
+
+        async function showDetails(id) {
+            const resultDiv = document.getElementById("result");
+            resultDiv.innerHTML = "<div style='text-align:center'><i class='fas fa-circle-notch fa-spin fa-2x' style='color:var(--primary)'></i></div>";
+
+            try {
+                const response = await fetch(`/api/medicines/${id}`);
+                const tablet = await response.json();
+
+                if (tablet) {
+                    resultDiv.innerHTML = `
+                        <div class="details-pane">
+                            <button class="back-btn" onclick="identifyPill()">
+                                <i class="fas fa-arrow-left"></i> Back to results
+                            </button>
+                            <h3 style="color:var(--secondary); border-bottom:2px solid #f0f0f0; padding-bottom:15px; margin-bottom:20px;">
+                                ${tablet.name} Details
+                            </h3>
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                                <p><strong>Dosage:</strong> ${tablet.dosage || 'N/A'}</p>
+                                <p><strong>Imprint:</strong> ${tablet.imprint || 'N/A'}</p>
+                                <p><strong>Color:</strong> ${tablet.color || 'N/A'}</p>
+                                <p><strong>Shape:</strong> ${tablet.shape || 'N/A'}</p>
+                            </div>
+                            <div style="margin-top:20px; background:#f9f9f9; padding:15px; border-radius:10px;">
+                                <strong>Usage:</strong><br>${tablet.usage || 'N/A'}
+                            </div>
+                            <div style="margin-top:15px; background:#fff5f5; padding:15px; border-radius:10px;">
+                                <strong>Side Effects:</strong><br>${tablet.sideEffects && tablet.sideEffects.length > 0 ? tablet.sideEffects.join(', ') : 'None listed'}
+                            </div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                resultDiv.innerHTML = "Error fetching details.";
+            }
+        }
+    </script>
+</body>
+
+</html>

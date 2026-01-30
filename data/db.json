@@ -1,0 +1,264 @@
+{
+  "users": [
+    {
+      "id": "1769744672375",
+      "username": "nithika",
+      "email": "nithikasenthil07@gmail.com",
+      "password": "$2a$10$9DpIYBLXfQelcZCKcvp/8ux.cyDloacDyWOXkLlxWJsUORHjOwIQm"
+    }
+  ],
+  "medicines": [
+    {
+      "id": "1",
+      "name": "Paracetamol",
+      "dosage": "500mg",
+      "sideEffects": [
+        "Nausea",
+        "Rash",
+        "Liver damage (with overdose)"
+      ],
+      "ageLimit": "Adults and children above 12 years",
+      "quantity": "10 tablets per pack",
+      "imprint": "93 5510",
+      "color": "white",
+      "shape": "round",
+      "usage": "For mild pain and fever relief"
+    },
+    {
+      "id": "2",
+      "name": "Dolo",
+      "dosage": "650mg",
+      "sideEffects": [
+        "Dizziness",
+        "Nausea",
+        "Stomach upset"
+      ],
+      "ageLimit": "Adults and children above 12 years",
+      "quantity": "10 tablets per pack",
+      "imprint": "D650",
+      "color": "white",
+      "shape": "round",
+      "usage": "For pain relief and fever"
+    },
+    {
+      "id": "3",
+      "name": "Ibuprofen",
+      "dosage": "400mg",
+      "sideEffects": [
+        "Heartburn",
+        "Nausea",
+        "Dizziness"
+      ],
+      "ageLimit": "Adults and children above 12 years",
+      "quantity": "20 tablets per pack",
+      "imprint": "L372",
+      "color": "blue",
+      "shape": "oval",
+      "usage": "For inflammation and pain relief"
+    },
+    {
+      "id": "4",
+      "name": "Amoxicillin",
+      "dosage": "500mg",
+      "sideEffects": [
+        "Diarrhea",
+        "Nausea",
+        "Skin rash",
+        "Allergic reaction"
+      ],
+      "ageLimit": "Adults and children above 6 years",
+      "quantity": "10 capsules per pack",
+      "imprint": "APO500",
+      "color": "pink",
+      "shape": "oval",
+      "usage": "For bacterial infections"
+    },
+    {
+      "id": "5",
+      "name": "Aspirin",
+      "dosage": "325mg",
+      "sideEffects": [
+        "Stomach upset",
+        "Bleeding",
+        "Nausea",
+        "Ringing in ears",
+        "Heartburn"
+      ],
+      "ageLimit": "Adults over 18 years",
+      "quantity": "15 tablets per pack",
+      "imprint": "L777",
+      "color": "white",
+      "shape": "round",
+      "usage": "For pain relief, inflammation"
+    },
+    {
+      "id": "6",
+      "name": "Cetirizine",
+      "dosage": "10mg",
+      "sideEffects": [
+        "Drowsiness",
+        "Dry mouth",
+        "Fatigue"
+      ],
+      "ageLimit": "6 years and above",
+      "quantity": "10 tablets",
+      "imprint": "C10",
+      "color": "white",
+      "shape": "oval",
+      "usage": "For allergy relief"
+    },
+    {
+      "id": "7",
+      "name": "Metformin",
+      "dosage": "500mg",
+      "sideEffects": [
+        "Nausea",
+        "Diarrhea",
+        "Stomach pain"
+      ],
+      "ageLimit": "Adults",
+      "quantity": "30 tablets",
+      "imprint": "M500",
+      "color": "white",
+      "shape": "round",
+      "usage": "Control blood sugar in diabetes"
+    },
+    {
+      "id": "8",
+      "name": "Atorvastatin",
+      "dosage": "20mg",
+      "sideEffects": [
+        "Muscle pain",
+        "Diarrhea",
+        "Joint pain"
+      ],
+      "ageLimit": "Adults",
+      "quantity": "10 tablets",
+      "imprint": "A20",
+      "color": "white",
+      "shape": "oval",
+      "usage": "Lowers cholesterol"
+    },
+    {
+      "id": "9",
+      "name": "Omeprazole",
+      "dosage": "20mg",
+      "sideEffects": [
+        "Headache",
+        "Abdominal pain",
+        "Nausea"
+      ],
+      "ageLimit": "Adults",
+      "quantity": "14 capsules",
+      "imprint": "O20",
+      "color": "purple",
+      "shape": "capsule",
+      "usage": "Acid reflux and heartburn"
+    },
+    {
+      "id": "10",
+      "name": "Azithromycin",
+      "dosage": "500mg",
+      "sideEffects": [
+        "Diarrhea",
+        "Nausea",
+        "Vomiting"
+      ],
+      "ageLimit": "Adults and kids over 6 months",
+      "quantity": "3 tablets",
+      "imprint": "AZ500",
+      "color": "white",
+      "shape": "oval",
+      "usage": "Antibiotic for various infections"
+    },
+    {
+      "id": "11",
+      "name": "Pantoprazole",
+      "dosage": "40mg",
+      "sideEffects": [
+        "Headache",
+        "Dizziness",
+        "Stomach pain"
+      ],
+      "ageLimit": "Adults",
+      "quantity": "15 tablets",
+      "imprint": "P40",
+      "color": "yellow",
+      "shape": "oval",
+      "usage": "For acidity and stomach ulcers"
+    },
+    {
+      "id": "12",
+      "name": "Losartan",
+      "dosage": "50mg",
+      "sideEffects": [
+        "Dizziness",
+        "Fatigue",
+        "Low blood pressure"
+      ],
+      "ageLimit": "Adults",
+      "quantity": "20 tablets",
+      "imprint": "L50",
+      "color": "white",
+      "shape": "round",
+      "usage": "Treatment for high blood pressure"
+    },
+    {
+      "id": "13",
+      "name": "Sertraline",
+      "dosage": "50mg",
+      "sideEffects": [
+        "Nausea",
+        "Dry mouth",
+        "Sleepiness"
+      ],
+      "ageLimit": "Adults",
+      "quantity": "28 tablets",
+      "imprint": "S50",
+      "color": "blue",
+      "shape": "oval",
+      "usage": "For depression and anxiety"
+    },
+    {
+      "id": "14",
+      "name": "Amlodipine",
+      "dosage": "5mg",
+      "sideEffects": [
+        "Swelling",
+        "Dizziness",
+        "Palpitations"
+      ],
+      "ageLimit": "Adults",
+      "quantity": "15 tablets",
+      "imprint": "A5",
+      "color": "white",
+      "shape": "round",
+      "usage": "For high blood pressure and chest pain"
+    },
+    {
+      "id": "15",
+      "name": "Loratadine",
+      "dosage": "10mg",
+      "sideEffects": [
+        "Dry mouth",
+        "Headache",
+        "Sleepiness"
+      ],
+      "ageLimit": "2 years and above",
+      "quantity": "10 tablets",
+      "imprint": "L10",
+      "color": "white",
+      "shape": "round",
+      "usage": "24-hour allergy relief"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "1769744842295",
+      "name": "NITHIKA",
+      "email": "nithikasenthil07@gmail.com",
+      "message": "help",
+      "date": "2026-01-30T03:47:22.295Z"
+    }
+  ]
+}

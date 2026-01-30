@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medimonitor - Your Health Hub</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e88e5;
+            --secondary: #3949ab;
+            --accent: #00d2ff;
+            --text: #2d3436;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: white;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        nav .links {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a.nav-link {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 1.05rem;
+        }
+
+        nav a.nav-link:hover {
+            color: var(--primary);
+        }
+
+        /* Service Section */
+        .services {
+            padding: 80px 10%;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #fdfdfd;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid #f0f0f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn-more {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-more:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(30, 136, 229, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 10% 20px;
+            text-align: center;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: left;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .copyright {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="home page.html" class="logo">
+            <i class="fas fa-heartbeat"></i> Medimonitor
+        </a>
+        <div class="links">
+            <a href="medicine search.html" class="nav-link">Medicine Search</a>
+            <a href="pill identifier.html" class="nav-link">Pill Identifier</a>
+            <a href="tablet-search.html" class="nav-link">Catalog</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>Your Trusted Health Partner</h1>
+        <p>Expert medicine information and advanced pill identification tools at your fingertips.</p>
+        <a href="medicine search.html" class="btn-more" style="font-size: 1.2rem; padding: 18px 45px;">Get Started</a>
+    </div>
+
+    <main class="services">
+        <h2 class="section-title">Exclusive Features</h2>
+        <div class="grid">
+            <div class="service-card">
+                <i class="fas fa-search-medicine"></i>
+                <h3>Instant Search</h3>
+                <p>Access our comprehensive database of over 10,000+ medicines with detailed dosage and side effects
+                    info.</p>
+                <a href="medicine search.html" class="btn-more">Try Search</a>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-pills"></i>
+                <h3>Advanced Identifier</h3>
+                <p>Found a pill? Identify it precisely using our shape, color, and imprint recognition algorithm.</p>
+                <a href="pill identifier.html" class="btn-more">Identify Pill</a>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-tablets"></i>
+                <h3>Medicine Catalog</h3>
+                <p>Browse through our curated list of commonly used tablets and their professional medical summaries.
+                </p>
+                <a href="tablet-search.html" class="btn-more">View Catalog</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <span class="footer-logo"><i class="fas fa-heartbeat"></i> Medimonitor</span>
+                <p style="color: #999;">Dedicated to providing accurate and accessible health information to everyone,
+                    everywhere.</p>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <ul style="list-style: none; padding: 0; color: #999;">
+                    <li><a href="medicine search.html" style="color: #999; text-decoration: none;">Search</a></li>
+                    <li><a href="pill identifier.html" style="color: #999; text-decoration: none;">Identifier</a></li>
+                    <li><a href="about.html" style="color: #999; text-decoration: none;">Our Story</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <ul style="list-style: none; padding: 0; color: #999;">
+                    <li><a href="contact.html" style="color: #999; text-decoration: none;">Help Center</a></li>
+                    <li><a href="contact.html" style="color: #999; text-decoration: none;">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Medimonitor. All rights reserved. Designed for Health & Wellness.
+        </div>
+    </footer>
+
+</body>
+
+</html>

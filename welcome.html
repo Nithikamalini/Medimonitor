@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Medimonitor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Background Styling */
+        body {
+            background: linear-gradient(135deg, #1e88e5, #3949ab);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* Floating Particles for Decoration */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.3);
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) {
+            width: 150px;
+            height: 150px;
+            top: 10%;
+            left: 5%;
+        }
+
+        .particle:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            bottom: 5%;
+            right: 10%;
+        }
+
+        .particle:nth-child(3) {
+            width: 120px;
+            height: 120px;
+            bottom: 20%;
+            left: 20%;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+        }
+
+        /* Container Styling */
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 60px 50px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            width: 85%;
+            max-width: 600px;
+            animation: fadeIn 1.5s ease-out;
+            z-index: 1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Welcome Title with Great Vibes Font */
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: #1e88e5;
+            margin-bottom: 15px;
+        }
+
+        /* Subtitle with Playfair Display */
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        /* Button Styling */
+        .get-started a {
+            text-decoration: none;
+            display: inline-block;
+            background: linear-gradient(90deg, #3949ab, #5c6bc0);
+            color: white;
+            padding: 15px 50px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .get-started a:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(92, 107, 192, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Particles -->
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <!-- Welcome Container -->
+    <div class="container">
+        <h1>Welcome to Medimonitor</h1>
+        <h2>Your Health, Our Priority</h2>
+        <div class="get-started">
+            <a href="home page.html">Get Started</a>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Medimonitor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e88e5;
+            --secondary: #3949ab;
+        }
+
+        body {
+            background: linear-gradient(135deg, #00c9ff 0%, #92fe9d 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 480px;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.8s ease-out;
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-box {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+
+        p.subtitle {
+            color: #636e72;
+            margin-bottom: 40px;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            padding-left: 5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 12px;
+            border: 2px solid #edeff2;
+            box-sizing: border-box;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(30, 136, 229, 0.1);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(57, 73, 171, 0.3);
+        }
+
+        .footer-link {
+            margin-top: 25px;
+            color: #636e72;
+            font-size: 0.95rem;
+        }
+
+        .footer-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        #message {
+            margin-top: 15px;
+            min-height: 24px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-card">
+        <div class="logo-box">
+            <i class="fas fa-user-plus"></i>
+        </div>
+        <h2>Create Account</h2>
+        <p class="subtitle">Join our health monitoring community</p>
+
+        <form id="signupForm">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" class="form-control" id="username" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" class="form-control" id="password" placeholder="Create a strong password"
+                    required>
+            </div>
+            <button type="submit" class="btn-primary" id="submitBtn">Sign Up Now</button>
+            <div class="footer-link">
+                Already have an account? <a href="signin.html">Log In</a>
+            </div>
+        </form>
+        <div id="message" class="text-center"></div>
+    </div>
+
+    <script>
+        // Safety Check: Ensure the user is not opening the file directly
+        if (window.location.protocol === 'file:') {
+            alert('⚠️ IMPORTANT: You must use the Server URL, not the file path.\n\nOpen this in Edge:\nhttp://localhost:3000/signup.html');
+        }
+
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const messageDiv = document.getElementById('message');
+            const submitBtn = document.getElementById('submitBtn');
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Creating Account...';
+            messageDiv.innerHTML = '';
+
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('token', data.token);
+                    messageDiv.innerHTML = '<span style="color:#2ecc71"><i class="fas fa-check-circle"></i> Success! Welcome aboard.</span>';
+                    setTimeout(() => window.location.href = 'home page.html', 1500);
+                } else {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Sign Up Now';
+                    const errorMsg = data.error ? `${data.msg}: ${data.error}` : (data.msg || 'Registration failed');
+                    messageDiv.innerHTML = `<span style="color:#e74c3c"><i class="fas fa-exclamation-triangle"></i> ${errorMsg}</span>`;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Sign Up Now';
+                messageDiv.innerHTML = '<span style="color:#e74c3c"><i class="fas fa-exclamation-triangle"></i> Cannot reach server. Open your terminal and run "node server.js"</span>';
+            }
+        });
+    </script>
+</body>
+
+</html>
